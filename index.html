@@ -1,0 +1,790 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1020">
+<title>ইম্পোস্টার কে?</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🕵️%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b1020; --card:#141b34; --card2:#1c2547; --line:#2a3566;
+  --text:#eef1ff; --muted:#9aa4c7; --accent:#7c5cff; --accent2:#ff5c93;
+  --ok:#2ecc71; --warn:#ffb020; --bad:#ff5c5c;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--text);
+  font-family:"Hind Siliguri","Noto Sans Bengali","Kalpurush",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  font-size:16px;line-height:1.5}
+body{min-height:100vh;min-height:100dvh;background:
+  radial-gradient(900px 500px at 10% -10%,rgba(124,92,255,.22),transparent 60%),
+  radial-gradient(700px 400px at 100% 0%,rgba(255,92,147,.16),transparent 55%),var(--bg)}
+button,input{font:inherit;color:inherit}
+.hidden{display:none!important}
+#app{max-width:560px;margin:0 auto;padding:12px 14px calc(24px + env(safe-area-inset-bottom))}
+.top{display:flex;align-items:center;justify-content:space-between;padding:6px 2px 12px}
+.brand{font-weight:700;font-size:20px;letter-spacing:.2px}
+.pill{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:13px;color:var(--muted)}
+.pill b{color:var(--ok)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px}
+h1{font-size:26px;line-height:1.25;margin:4px 0 6px}
+h2{font-size:18px;margin:0 0 8px}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:15px 16px;font-weight:700;font-size:18px;cursor:pointer;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;box-shadow:0 8px 24px rgba(124,92,255,.35);transition:transform .08s}
+.btn:active{transform:scale(.98)}
+.btn.sec{background:var(--card2);box-shadow:none;border:1px solid var(--line);font-size:16px;font-weight:600}
+.btn.ghost{background:transparent;box-shadow:none;border:1px solid var(--line);color:var(--muted);font-size:15px;font-weight:500;padding:10px}
+.btn.sm{display:inline-block;width:auto;padding:9px 16px;font-size:15px;border-radius:12px}
+.btn:disabled{opacity:.5;cursor:not-allowed;box-shadow:none}
+.row{display:flex;gap:10px}
+.row>*{flex:1}
+.modes{display:grid;gap:8px;margin:10px 0 14px}
+.mode{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--card2);cursor:pointer}
+.mode.on{border-color:var(--accent);background:rgba(124,92,255,.16)}
+.mode .ic{font-size:22px}
+.mode .tt{font-weight:600}
+.mode .ds{font-size:13px;color:var(--muted);line-height:1.3}
+.invite{border-color:var(--accent);background:rgba(124,92,255,.12)}
+details summary{cursor:pointer;font-weight:600}
+details ol{margin:8px 0 0;padding-left:20px;color:var(--muted)}
+details li{margin:4px 0}
+/* wait */
+.spin{width:54px;height:54px;border-radius:50%;border:5px solid var(--line);border-top-color:var(--accent);margin:8px auto 14px;animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.center{text-align:center}
+.code{font-size:40px;font-weight:700;letter-spacing:8px;margin:4px 0;color:#fff}
+.slots{display:flex;gap:8px;justify-content:center;margin:12px 0}
+.slot{width:54px;height:54px;border-radius:50%;border:2px dashed var(--line);display:flex;align-items:center;justify-content:center;font-size:22px}
+.slot.f{border-style:solid;color:#0b1020;font-weight:700}
+/* game */
+.status{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.phase{font-weight:700;font-size:18px}
+.timer{min-width:64px;text-align:center;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:3px 10px;font-weight:700;font-variant-numeric:tabular-nums}
+.timer.low{color:var(--bad);border-color:var(--bad)}
+.bar{height:6px;background:var(--card2);border-radius:99px;overflow:hidden;margin-bottom:12px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .25s linear}
+.players{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.pl{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:8px 4px;text-align:center;position:relative;min-width:0}
+.pl .dot{width:30px;height:30px;border-radius:50%;margin:0 auto 4px;display:flex;align-items:center;justify-content:center;font-size:15px}
+.pl .nm{font-size:12px;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pl .me{font-size:11px;color:var(--accent)}
+.pl.speak{border-color:var(--ok);box-shadow:0 0 0 3px rgba(46,204,113,.25);animation:pulse 1.4s infinite}
+.pl.off{opacity:.38}
+@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(46,204,113,.08)}}
+.word{display:flex;align-items:center;justify-content:space-between;gap:10px;border-radius:18px;padding:14px 16px;margin-bottom:12px;
+  background:linear-gradient(135deg,rgba(124,92,255,.25),rgba(255,92,147,.2));border:1px solid var(--line)}
+.word .lb{font-size:13px;color:var(--muted)}
+.word .w{font-size:30px;font-weight:700;line-height:1.2}
+.word.blur .w{filter:blur(9px);user-select:none}
+.eye{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:8px 12px;cursor:pointer;font-size:18px}
+.banner{border-radius:16px;padding:14px;margin-bottom:12px;text-align:center;font-weight:700;font-size:18px;background:var(--card2);border:1px solid var(--line)}
+.banner.me{background:rgba(46,204,113,.15);border-color:var(--ok)}
+.mic{margin-top:6px;font-size:14px;font-weight:500;color:var(--muted)}
+.mic.on{color:var(--ok)}
+.compose{display:flex;gap:8px;margin:10px 0}
+.compose input{flex:1;min-width:0;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px;outline:none}
+.compose input:focus{border-color:var(--accent)}
+.compose .btn{width:auto;padding:12px 18px;font-size:16px}
+.log{max-height:230px;overflow:auto;display:flex;flex-direction:column;gap:6px;padding:2px}
+.msg{background:var(--card2);border-radius:12px;padding:8px 12px;font-size:15px;word-break:break-word}
+.msg b{font-size:13px;display:block}
+.blk{margin-bottom:8px}
+.blk .hd{font-weight:600;font-size:14px;display:flex;align-items:center;gap:6px;margin-bottom:3px}
+.blk .hd i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.votes{display:grid;gap:10px;margin:10px 0}
+.vbtn{display:flex;align-items:center;gap:12px;background:var(--card2);border:2px solid var(--line);border-radius:14px;padding:14px;cursor:pointer;text-align:left;font-weight:600;font-size:17px;width:100%}
+.vbtn i{width:22px;height:22px;border-radius:50%;display:inline-block}
+.vbtn.on{border-color:var(--accent);background:rgba(124,92,255,.2)}
+.vbtn:disabled{cursor:default}
+.res{text-align:center}
+.res .big{font-size:26px;font-weight:700;margin:2px 0 6px}
+.res .win{color:var(--ok)} .res .lose{color:var(--bad)}
+.tally{margin:12px 0;display:grid;gap:8px;text-align:left}
+.tl{background:var(--card2);border-radius:12px;padding:8px 12px}
+.tl .t1{display:flex;justify-content:space-between;font-weight:600}
+.tl .t2{font-size:13px;color:var(--muted)}
+.tl .tb{height:6px;border-radius:99px;background:var(--bg);margin:5px 0}
+.tl .tb i{display:block;height:100%;border-radius:99px}
+.words2{display:flex;gap:8px;margin:10px 0}
+.words2>div{flex:1;background:var(--card2);border-radius:12px;padding:10px}
+.words2 .lb{font-size:12px;color:var(--muted)}
+.words2 .w{font-size:20px;font-weight:700}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#000c;border:1px solid var(--line);
+  padding:10px 16px;border-radius:12px;max-width:90%;font-size:14px;z-index:20;opacity:0;pointer-events:none;transition:opacity .2s;text-align:center}
+#toast.show{opacity:1}
+#conn{position:fixed;top:0;left:0;right:0;background:var(--warn);color:#000;text-align:center;font-size:13px;padding:4px;z-index:30}
+.foot{text-align:center;color:var(--muted);font-size:12px;margin-top:18px}
+</style>
+</head>
+<body>
+<div id="conn" class="hidden">সংযোগ বিচ্ছিন্ন হয়েছে — আবার যুক্ত হচ্ছি…</div>
+<div id="app">
+  <div class="top">
+    <div class="brand">🕵️ ইম্পোস্টার কে?</div>
+    <div class="pill" id="online"><b>●</b> <span id="onlineN">–</span> অনলাইন</div>
+  </div>
+
+  <!-- লবি -->
+  <section id="lobby">
+    <div class="card" id="inviteCard" hidden>
+      <h2>👋 আপনাকে রুমে ডাকা হয়েছে</h2>
+      <div class="muted small" id="inviteInfo">রুম খুঁজছি…</div>
+      <div style="height:10px"></div>
+      <button class="btn" id="btnInvite">✅ রুমে জয়েন করুন</button>
+    </div>
+
+    <div class="card">
+      <h1>ইম্পোস্টারকে ধরতে পারবেন?</h1>
+      <div class="muted">৪ জন, ৩ জনের কাছে একই শব্দ, ১ জনের কাছে আলাদা। শব্দ না বলেই বর্ণনা করুন — আর খুঁজে বের করুন কে আলাদা!</div>
+      <div class="modes" id="modes">
+        <div class="mode on" data-m="both"><div class="ic">🎙️</div><div><div class="tt">ভয়েস + টেক্সট</div><div class="ds">কথা বলে বর্ণনা করবেন, চাইলে লিখতেও পারবেন</div></div></div>
+        <div class="mode" data-m="text"><div class="ic">💬</div><div><div class="tt">শুধু টেক্সট</div><div class="ds">মাইক লাগবে না, লিখে বর্ণনা করবেন</div></div></div>
+        <div class="mode" data-m="voice"><div class="ic">🔊</div><div><div class="tt">শুধু ভয়েস</div><div class="ds">শুধু মুখে বলবেন, লেখা যাবে না</div></div></div>
+      </div>
+      <button class="btn" id="btnQuick">▶ এখনই খেলুন (র‍্যান্ডম রুম)</button>
+      <div style="height:10px"></div>
+      <button class="btn sec" id="btnCreate">👥 বন্ধুদের জন্য প্রাইভেট রুম খুলুন</button>
+      <div class="muted small center" style="margin-top:10px">নাম, লগইন কিছুই লাগবে না — একটা ক্লিকেই জয়েন।</div>
+    </div>
+
+    <div class="card">
+      <details>
+        <summary>📖 কীভাবে খেলবেন?</summary>
+        <ol>
+          <li>৪ জন মিললেই খেলা শুরু। সবাই একটা শব্দ পাবেন — তবে একজনের শব্দ বাকি তিনজনের থেকে আলাদা (সে নিজেও জানে না!)।</li>
+          <li>একজন একজন করে ১ মিনিট সময় পাবেন। শব্দটা সরাসরি না বলে বর্ণনা করুন।</li>
+          <li>তারপর ১ মিনিট গ্রুপ চ্যাট — সন্দেহ জানান, প্রশ্ন করুন।</li>
+          <li>এরপর ভোট দিন: কে ইম্পোস্টার? সবচেয়ে বেশি ভোট পেলে সে ধরা পড়বে।</li>
+          <li>ইম্পোস্টার ধরা না পড়লে ইম্পোস্টারের জয়!</li>
+        </ol>
+      </details>
+    </div>
+  </section>
+
+  <!-- অপেক্ষা -->
+  <section id="wait" class="hidden">
+    <div class="card center">
+      <div id="waitQuick">
+        <div class="spin"></div>
+        <h2>খেলোয়াড় খুঁজছি…</h2>
+        <div class="muted" id="waitCount">১/৪</div>
+        <div class="muted small" id="waitModeTxt"></div>
+      </div>
+      <div id="waitPrivate" class="hidden">
+        <div class="muted">প্রাইভেট রুমের কোড</div>
+        <div class="code" id="roomCode">----</div>
+        <div class="slots" id="slots"></div>
+        <div class="muted small" id="waitPrivTxt"></div>
+        <div style="height:10px"></div>
+        <button class="btn" id="btnShare">🔗 লিংক শেয়ার করুন</button>
+      </div>
+      <div style="height:12px"></div>
+      <button class="btn ghost" id="btnCancel">বাতিল করুন</button>
+    </div>
+  </section>
+
+  <!-- গেম -->
+  <section id="game" class="hidden">
+    <div class="status">
+      <div class="phase" id="phase"></div>
+      <div class="timer" id="timer">০</div>
+    </div>
+    <div class="bar"><i id="barFill"></i></div>
+    <div class="players" id="players"></div>
+
+    <div class="word" id="wordCard">
+      <div><div class="lb">আপনার শব্দ</div><div class="w" id="wordTxt">—</div></div>
+      <button class="eye" id="btnEye" title="লুকান / দেখান">👁️</button>
+    </div>
+
+    <div id="bReveal" class="card hidden center">
+      <h2>🤫 শব্দটা মনে রাখুন</h2>
+      <div class="muted">শব্দটা সরাসরি বলা যাবে না। বর্ণনা করুন — কিন্তু এমনভাবে নয় যাতে ইম্পোস্টার ধরে ফেলে, আবার ইম্পোস্টার হলে বাকিদের বর্ণনা শুনে বুঝে নিন!</div>
+      <div class="muted small" id="revealOrder" style="margin-top:8px"></div>
+    </div>
+
+    <div id="bExplain" class="hidden">
+      <div class="banner" id="spkBanner"></div>
+      <div class="mic" id="micState"></div>
+      <form class="compose hidden" id="textForm" autocomplete="off">
+        <input id="textIn" maxlength="200" placeholder="এখানে বর্ণনা লিখুন…">
+        <button class="btn" type="submit">পাঠান</button>
+      </form>
+      <button class="btn sec hidden" id="btnSkip">✅ আমার বলা শেষ</button>
+    </div>
+
+    <div id="bVote" class="card hidden">
+      <h2>🗳️ কে ইম্পোস্টার?</h2>
+      <div class="muted small" id="voteHint">যাকে সন্দেহ করেন তাকে ভোট দিন। ভোট একবারই দেওয়া যায়।</div>
+      <div class="votes" id="voteBtns"></div>
+      <div class="muted small center" id="voteCount"></div>
+    </div>
+
+    <div id="bResult" class="card hidden res">
+      <div class="big" id="resTitle"></div>
+      <div class="muted" id="resSub"></div>
+      <div class="words2">
+        <div><div class="lb">তিনজনের শব্দ</div><div class="w" id="wCrew"></div></div>
+        <div><div class="lb">ইম্পোস্টারের শব্দ</div><div class="w" id="wImp"></div></div>
+      </div>
+      <div class="tally" id="tally"></div>
+      <div class="row">
+        <button class="btn" id="btnAgain">🔁 আবার খেলুন</button>
+        <button class="btn sec" id="btnHome">🏠 বের হন</button>
+      </div>
+    </div>
+
+    <div id="cExpl" class="card hidden">
+      <h2>🗣️ বর্ণনাগুলো</h2>
+      <div class="log" id="explLog"></div>
+    </div>
+
+    <div id="cChat" class="card hidden">
+      <h2>💬 গ্রুপ চ্যাট</h2>
+      <div class="log" id="chatLog"></div>
+      <form class="compose hidden" id="chatForm" autocomplete="off">
+        <input id="chatIn" maxlength="200" placeholder="কাকে সন্দেহ করছেন? লিখুন…">
+        <button class="btn" type="submit">পাঠান</button>
+      </form>
+    </div>
+
+    <button class="btn ghost" id="btnLeave" style="margin-top:6px">রুম ছেড়ে বের হন</button>
+  </section>
+
+  <div class="foot">ভয়েস সরাসরি খেলোয়াড়দের মধ্যে (P2P) চলে — সার্ভারে রেকর্ড হয় না।</div>
+</div>
+<div id="toast"></div>
+
+<script>
+(() => {
+'use strict';
+const $ = (s) => document.querySelector(s);
+const bn = (n) => String(n).replace(/\d/g, (d) => '০১২৩৪৫৬৭৮৯'[d]);
+const MODE_TXT = { both: 'ভয়েস + টেক্সট', text: 'শুধু টেক্সট', voice: 'শুধু ভয়েস' };
+
+/* ---------- আইডি (পেজ রিফ্রেশ করলেও খেলায় ফিরে আসার জন্য) ---------- */
+let mem = {};
+const store = {
+  get(k) { try { return sessionStorage.getItem(k); } catch (e) { return mem[k] || null; } },
+  set(k, v) { try { sessionStorage.setItem(k, v); } catch (e) { mem[k] = v; } },
+};
+let pid = store.get('imp_pid');
+if (!pid) {
+  pid = Array.from(crypto.getRandomValues(new Uint8Array(12))).map((b) => b.toString(16).padStart(2, '0')).join('');
+  store.set('imp_pid', pid);
+}
+
+/* ---------- ছোট সাহায্যকারী ---------- */
+function el(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text != null) e.textContent = text;
+  return e;
+}
+let toastT;
+function toast(msg, ms) {
+  const t = $('#toast');
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastT);
+  toastT = setTimeout(() => t.classList.remove('show'), ms || 3200);
+}
+function show(id) {
+  ['lobby', 'wait', 'game'].forEach((s) => $('#' + s).classList.toggle('hidden', s !== id));
+}
+
+/* ---------- শব্দ (বিপ) ---------- */
+let actx = null;
+function beep(f, d) {
+  try {
+    if (!actx) return;
+    const o = actx.createOscillator(), g = actx.createGain();
+    o.frequency.value = f || 880; g.gain.value = 0.08;
+    o.connect(g); g.connect(actx.destination);
+    o.start(); o.stop(actx.currentTime + (d || 0.18));
+  } catch (e) { /* ignore */ }
+}
+
+/* ---------- অডিও আনলক (iPhone/Safari-র জন্য ক্লিকের সময়ই করতে হয়) ---------- */
+const SILENT = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAESsAACJWAAACABAAZGF0YQAAAAA=';
+const audioEls = [];
+function unlockAudio() {
+  try {
+    if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+    if (actx.state === 'suspended') actx.resume();
+  } catch (e) { /* ignore */ }
+  if (audioEls.length) return;
+  for (let i = 0; i < 3; i++) {
+    const a = new Audio(); a.autoplay = true; a.playsInline = true; a.src = SILENT;
+    a.play().catch(() => {});
+    audioEls.push({ el: a, peer: null });
+  }
+}
+
+/* ---------- মাইক ---------- */
+let localStream = null, micDenied = false;
+async function requestMic() {
+  if (localStream) return true;
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    micDenied = true;
+    toast('ভয়েসের জন্য HTTPS লিংক লাগবে (বা মাইক সাপোর্ট নেই)। টেক্সটে চালিয়ে যান।', 5000);
+    return false;
+  }
+  try {
+    localStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
+    localStream.getAudioTracks().forEach((t) => { t.enabled = false; });
+    micDenied = false;
+    return true;
+  } catch (e) {
+    micDenied = true;
+    toast('মাইকের অনুমতি পাওয়া যায়নি। আপনি অন্যদের শুনতে পাবেন, কিন্তু নিজে বলতে পারবেন না।', 5500);
+    return false;
+  }
+}
+function stopMic() {
+  if (localStream) localStream.getTracks().forEach((t) => t.stop());
+  localStream = null;
+}
+function setMicEnabled(on) {
+  if (localStream) localStream.getAudioTracks().forEach((t) => { t.enabled = !!on; });
+}
+
+/* ---------- WebRTC (ভয়েস) ---------- */
+let iceServers = [{ urls: ['stun:stun.l.google.com:19302'] }];
+fetch('/api/config').then((r) => r.json()).then((c) => { if (c.iceServers) iceServers = c.iceServers; }).catch(() => {});
+const pcs = {}; // peerId -> {pc, pending, remoteSet}
+
+function closePc(id) {
+  const e = pcs[id];
+  if (!e) return;
+  try { e.pc.close(); } catch (x) { /* ignore */ }
+  delete pcs[id];
+  audioEls.forEach((a) => { if (a.peer === id) { a.peer = null; try { a.el.srcObject = null; } catch (x) { /* ignore */ } } });
+}
+function closeAllPcs() { Object.keys(pcs).forEach(closePc); }
+
+function attachAudio(id, stream) {
+  let slot = audioEls.find((a) => a.peer === id) || audioEls.find((a) => !a.peer);
+  if (!slot) {
+    const a = new Audio(); a.autoplay = true; a.playsInline = true;
+    slot = { el: a, peer: null }; audioEls.push(slot);
+  }
+  slot.peer = id;
+  slot.el.srcObject = stream;
+  slot.el.play().catch(() => toast('অন্যদের কথা শোনা যাচ্ছে না? স্ক্রিনে একবার ট্যাপ করুন।', 4000));
+}
+
+function createPc(id, initiator) {
+  const pc = new RTCPeerConnection({ iceServers });
+  const e = { pc, pending: [], remoteSet: false };
+  pcs[id] = e;
+  if (localStream) localStream.getAudioTracks().forEach((t) => pc.addTrack(t, localStream));
+  else pc.addTransceiver('audio', { direction: 'recvonly' });
+  pc.onicecandidate = (ev) => { if (ev.candidate) wsSend({ t: 'sig', to: id, data: { c: ev.candidate } }); };
+  pc.ontrack = (ev) => attachAudio(id, ev.streams[0] || new MediaStream([ev.track]));
+  if (initiator) {
+    (async () => {
+      try {
+        const offer = await pc.createOffer();
+        await pc.setLocalDescription(offer);
+        wsSend({ t: 'sig', to: id, data: { d: pc.localDescription } });
+      } catch (x) { console.warn(x); }
+    })();
+  }
+  return e;
+}
+
+async function onSig(from, data) {
+  try {
+    if (data.d) {
+      if (data.d.type === 'offer') {
+        closePc(from);
+        const e = createPc(from, false);
+        await e.pc.setRemoteDescription(data.d);
+        e.remoteSet = true;
+        for (const c of e.pending) await e.pc.addIceCandidate(c).catch(() => {});
+        e.pending = [];
+        const ans = await e.pc.createAnswer();
+        await e.pc.setLocalDescription(ans);
+        wsSend({ t: 'sig', to: from, data: { d: e.pc.localDescription } });
+      } else if (data.d.type === 'answer') {
+        const e = pcs[from];
+        if (!e) return;
+        await e.pc.setRemoteDescription(data.d);
+        e.remoteSet = true;
+        for (const c of e.pending) await e.pc.addIceCandidate(c).catch(() => {});
+        e.pending = [];
+      }
+    } else if (data.c) {
+      const e = pcs[from];
+      if (!e) return;
+      if (e.remoteSet) await e.pc.addIceCandidate(data.c).catch(() => {});
+      else e.pending.push(data.c);
+    }
+  } catch (x) { console.warn('sig error', x); }
+}
+
+function ensurePeers(s) {
+  if (s.mode === 'text' || s.phase === 'result' || typeof RTCPeerConnection === 'undefined') return closeAllPcs();
+  const others = s.players.filter((p) => p.id !== s.me && p.connected);
+  Object.keys(pcs).forEach((id) => { if (!others.some((p) => p.id === id)) closePc(id); });
+  others.forEach((p) => {
+    if (pcs[p.id]) return;
+    if (s.me > p.id) createPc(p.id, true); // আইডি বড় যে, সে অফার পাঠায়; অন্যজন অপেক্ষা করে
+  });
+}
+
+/* ---------- WebSocket ---------- */
+let ws = null, wsOpen = false, retry = 0, hadRoom = false, freshPeers = false;
+let pendingAfterOpen = [];
+function wsSend(o) {
+  if (ws && ws.readyState === 1) ws.send(JSON.stringify(o));
+  else pendingAfterOpen.push(o);
+}
+function connect() {
+  const proto = location.protocol === 'https:' ? 'wss' : 'ws';
+  ws = new WebSocket(proto + '://' + location.host + '/ws?pid=' + pid);
+  ws.onopen = () => {
+    wsOpen = true; retry = 0; $('#conn').classList.add('hidden');
+    if (hadRoom) freshPeers = true;
+    const q = pendingAfterOpen; pendingAfterOpen = [];
+    q.forEach((m) => ws.send(JSON.stringify(m)));
+  };
+  ws.onmessage = (ev) => { let m; try { m = JSON.parse(ev.data); } catch (e) { return; } onMsg(m); };
+  ws.onclose = () => {
+    wsOpen = false;
+    $('#conn').classList.remove('hidden');
+    setTimeout(connect, Math.min(800 * Math.pow(1.6, retry++), 5000));
+  };
+  ws.onerror = () => { try { ws.close(); } catch (e) { /* ignore */ } };
+}
+setInterval(() => { if (ws && ws.readyState === 1) ws.send('{"t":"ping"}'); }, 20000);
+
+/* ---------- অবস্থা ---------- */
+let S = null, offset = 0, selMode = 'both', lastSpeaker = null, lastPhase = null;
+
+function onMsg(m) {
+  switch (m.t) {
+    case 'hello': $('#onlineN').textContent = bn(m.online); break;
+    case 'online': $('#onlineN').textContent = bn(m.n); break;
+    case 'lobby': {
+      const waiting = !$('#wait').classList.contains('hidden');
+      if (S || waiting) { toast('আপনি রুম/লাইন থেকে বের হয়ে গেছেন।'); resetToLobby(); }
+      else show('lobby');
+      break;
+    }
+    case 'queue':
+      $('#waitQuick').classList.remove('hidden'); $('#waitPrivate').classList.add('hidden');
+      $('#waitCount').textContent = bn(m.count) + '/' + bn(m.size) + ' জন জমা হয়েছে';
+      $('#waitModeTxt').textContent = 'মোড: ' + MODE_TXT[m.mode];
+      show('wait'); break;
+    case 'state': onState(m); break;
+    case 'rejoin': closePc(m.id); if (S) ensurePeers(S); break;
+    case 'sig': onSig(m.from, m.data); break;
+    case 'err': toast(m.msg, 4500); btnBusy(false); break;
+    default:
+  }
+}
+
+function resetToLobby() {
+  S = null; hadRoom = false; lastSpeaker = null; lastPhase = null;
+  closeAllPcs(); stopMic(); setBtns(false);
+  show('lobby');
+  history.replaceState(null, '', location.pathname);
+  $('#inviteCard').hidden = true;
+}
+
+function onState(s) {
+  S = s; hadRoom = true;
+  offset = s.serverNow - Date.now();
+  if (freshPeers) { freshPeers = false; closeAllPcs(); }
+  // রিলোডের পরে মাইক আবার চাই
+  if (s.mode !== 'text' && s.phase !== 'result' && !localStream && !micDenied) requestMic().then(() => { if (S) ensurePeers(S); });
+  setMicEnabled(s.phase === 'explain' && s.speaker === s.me && s.mode !== 'text');
+  ensurePeers(s);
+  if (s.phase === 'result' && localStream) stopMic();
+  if (s.phase === 'waiting') renderWait(s); else renderGame(s);
+  // নিজের পালা শুরু হলে সংকেত
+  if (s.phase === 'explain' && s.speaker === s.me && lastSpeaker !== s.speaker) {
+    beep(880, 0.25); if (navigator.vibrate) navigator.vibrate([200, 80, 200]);
+  } else if (s.phase !== lastPhase && s.phase !== 'waiting') beep(520, 0.12);
+  lastSpeaker = s.phase === 'explain' ? s.speaker : null;
+  lastPhase = s.phase;
+}
+
+/* ---------- অপেক্ষার স্ক্রিন (প্রাইভেট রুম) ---------- */
+function renderWait(s) {
+  show('wait');
+  $('#waitQuick').classList.add('hidden');
+  $('#waitPrivate').classList.remove('hidden');
+  $('#roomCode').textContent = s.code;
+  const slots = $('#slots'); slots.textContent = '';
+  for (let i = 0; i < s.size; i++) {
+    const p = s.players[i];
+    const d = el('div', 'slot' + (p ? ' f' : ''), p ? '✓' : '?');
+    if (p) d.style.background = p.color;
+    slots.appendChild(d);
+  }
+  $('#waitPrivTxt').textContent = 'মোড: ' + MODE_TXT[s.mode] + ' • ' + bn(s.players.length) + '/' + bn(s.size) + ' জন যুক্ত হয়েছে। ৪ জন হলেই খেলা শুরু!';
+  history.replaceState(null, '', '?r=' + s.code);
+}
+
+/* ---------- গেম স্ক্রিন ---------- */
+const PHASE_TXT = { reveal: '🤫 আপনার শব্দ', explain: '🗣️ বর্ণনার পালা', chat: '💬 গ্রুপ চ্যাট', vote: '🗳️ ভোটিং', result: '🏁 ফলাফল' };
+const byId = (s, id) => s.players.find((p) => p.id === id);
+
+function renderGame(s) {
+  show('game');
+  const idx = s.phase === 'explain' ? bn(s.turn + 1) + '/' + bn(s.order.length) : '';
+  $('#phase').textContent = PHASE_TXT[s.phase] + (idx ? ' (' + idx + ')' : '');
+
+  // খেলোয়াড়
+  const pl = $('#players'); pl.textContent = '';
+  s.players.forEach((p) => {
+    const d = el('div', 'pl' + (s.speaker === p.id ? ' speak' : '') + (!p.connected ? ' off' : ''));
+    const dot = el('div', 'dot', s.speaker === p.id ? (s.mode === 'text' ? '✍️' : '🎙️') : '');
+    dot.style.background = p.color;
+    d.appendChild(dot);
+    d.appendChild(el('div', 'nm', p.name));
+    if (p.id === s.me) d.appendChild(el('div', 'me', 'আপনি'));
+    else if (!p.connected) d.appendChild(el('div', 'me', p.left ? 'বের হয়েছে' : 'অফলাইন'));
+    pl.appendChild(d);
+  });
+
+  // শব্দ
+  $('#wordTxt').textContent = s.word || '—';
+  $('#wordCard').classList.toggle('hidden', s.phase === 'result');
+
+  const ph = s.phase;
+  $('#bReveal').classList.toggle('hidden', ph !== 'reveal');
+  $('#bExplain').classList.toggle('hidden', ph !== 'explain');
+  $('#bVote').classList.toggle('hidden', ph !== 'vote');
+  $('#bResult').classList.toggle('hidden', ph !== 'result');
+  $('#cExpl').classList.toggle('hidden', ph === 'reveal');
+  $('#cChat').classList.toggle('hidden', !(ph === 'chat' || ph === 'vote' || ph === 'result'));
+  $('#chatForm').classList.toggle('hidden', !(ph === 'chat' || ph === 'result'));
+
+  if (ph === 'reveal') {
+    $('#revealOrder').textContent = 'বলার ক্রম: ' + s.order.map((id) => (byId(s, id) || {}).name).join(' → ');
+  }
+  if (ph === 'explain') renderExplain(s);
+  if (ph === 'vote') renderVote(s);
+  if (ph === 'result') renderResult(s);
+  renderExplLog(s);
+  renderChat(s);
+}
+
+function renderExplain(s) {
+  const mine = s.speaker === s.me;
+  const sp = byId(s, s.speaker) || { name: '' };
+  const b = $('#spkBanner');
+  b.className = 'banner' + (mine ? ' me' : '');
+  b.textContent = mine ? '🎤 এখন আপনার পালা! শব্দটা সরাসরি না বলে বর্ণনা করুন' : '👂 ' + sp.name + ' বর্ণনা করছে…';
+  const mic = $('#micState');
+  if (s.mode === 'text') mic.textContent = '';
+  else if (mine) {
+    if (localStream) { mic.textContent = '🎙️ আপনার মাইক চালু — এখন বলুন!'; mic.className = 'mic on'; }
+    else { mic.textContent = s.mode === 'voice' ? '⚠️ মাইক পাওয়া যাচ্ছে না — আপনার পালা শুধু সময় পার হবে' : '⚠️ মাইক নেই — নিচে লিখে বর্ণনা করুন'; mic.className = 'mic'; }
+  } else { mic.textContent = '🔇 আপনার মাইক বন্ধ (' + sp.name + ' বলছে)'; mic.className = 'mic'; }
+  $('#textForm').classList.toggle('hidden', !(mine && s.mode !== 'voice'));
+  $('#btnSkip').classList.toggle('hidden', !mine);
+}
+
+function renderExplLog(s) {
+  const log = $('#explLog'); log.textContent = '';
+  const upto = s.phase === 'explain' ? s.turn : s.order.length - 1;
+  for (let i = 0; i <= upto && i < s.order.length; i++) {
+    const p = byId(s, s.order[i]);
+    if (!p) continue;
+    const blk = el('div', 'blk');
+    const hd = el('div', 'hd');
+    const dot = el('i'); dot.style.background = p.color;
+    hd.appendChild(dot); hd.appendChild(document.createTextNode(p.name));
+    blk.appendChild(hd);
+    const texts = s.explanations.filter((e) => e.turn === i);
+    texts.forEach((e) => blk.appendChild(el('div', 'msg', e.text)));
+    if (!texts.length) {
+      const cur = s.phase === 'explain' && s.turn === i;
+      blk.appendChild(el('div', 'msg muted', cur ? (s.mode === 'text' ? '✍️ লিখছে…' : '🎙️ বলছে…') : (s.mode === 'text' ? '(কিছু লেখেনি)' : '🎙️ ভয়েসে বলেছে')));
+    }
+    log.appendChild(blk);
+  }
+  log.scrollTop = log.scrollHeight;
+}
+
+function renderChat(s) {
+  const log = $('#chatLog');
+  const near = log.scrollHeight - log.scrollTop - log.clientHeight < 60;
+  log.textContent = '';
+  if (!s.chat.length) log.appendChild(el('div', 'muted small', 'এখনো কেউ কিছু লেখেনি।'));
+  s.chat.forEach((c) => {
+    const p = byId(s, c.id) || { name: '?', color: '#999' };
+    const m = el('div', 'msg');
+    const nm = el('b', null, p.name); nm.style.color = p.color;
+    m.appendChild(nm); m.appendChild(document.createTextNode(c.text));
+    log.appendChild(m);
+  });
+  if (near) log.scrollTop = log.scrollHeight;
+}
+
+function renderVote(s) {
+  const box = $('#voteBtns'); box.textContent = '';
+  const voted = !!s.myVote;
+  s.players.filter((p) => p.id !== s.me && !p.left).forEach((p) => {
+    const b = el('button', 'vbtn' + (s.myVote === p.id ? ' on' : ''));
+    b.disabled = voted;
+    const dot = el('i'); dot.style.background = p.color;
+    b.appendChild(dot); b.appendChild(document.createTextNode(p.name + (s.myVote === p.id ? '  ✓ আপনার ভোট' : '')));
+    b.onclick = () => wsSend({ t: 'vote', target: p.id });
+    box.appendChild(b);
+  });
+  const active = s.players.filter((p) => p.connected).length;
+  $('#voteCount').textContent = voted ? 'ভোট দেওয়া হয়েছে • ' + bn(s.votedCount) + '/' + bn(active) + ' জন ভোট দিয়েছে' : bn(s.votedCount) + '/' + bn(active) + ' জন ভোট দিয়েছে';
+}
+
+function renderResult(s) {
+  const r = s.result;
+  const imp = byId(s, r.imposterId) || { name: '?' };
+  const iAmImp = s.me === r.imposterId;
+  const t = $('#resTitle');
+  if (r.winner === null) { t.textContent = 'খেলা শেষ'; t.className = 'big'; $('#resSub').textContent = 'যথেষ্ট খেলোয়াড় না থাকায় খেলা বাতিল। ইম্পোস্টার ছিল ' + imp.name + '।'; }
+  else {
+    const iWin = (r.winner === 'crew') !== iAmImp;
+    t.textContent = r.winner === 'crew' ? '🎉 ইম্পোস্টার ধরা পড়েছে!' : '😈 ইম্পোস্টার জিতেছে!';
+    t.className = 'big ' + (iWin ? 'win' : 'lose');
+    const why = r.reason === 'imposter-left' ? ' (ইম্পোস্টার বের হয়ে গেছে)' : '';
+    $('#resSub').textContent = 'ইম্পোস্টার ছিল ' + imp.name + (iAmImp ? ' (আপনি!)' : '') + why + ' • ' + (iWin ? 'আপনার জয় 🏆' : 'এবার হেরে গেলেন');
+  }
+  $('#wCrew').textContent = r.wordCrew; $('#wImp').textContent = r.wordImp;
+  const tally = $('#tally'); tally.textContent = '';
+  const max = Math.max(1, ...Object.values(r.counts));
+  s.players.forEach((p) => {
+    const row = el('div', 'tl');
+    const t1 = el('div', 't1');
+    t1.appendChild(el('span', null, p.name + (p.id === r.imposterId ? ' 🕵️' : '')));
+    t1.appendChild(el('span', null, bn(r.counts[p.id] || 0) + ' ভোট'));
+    const tb = el('div', 'tb'); const bi = el('i'); bi.style.background = p.color; bi.style.width = ((r.counts[p.id] || 0) / max * 100) + '%';
+    tb.appendChild(bi);
+    const who = Object.keys(r.votes).filter((v) => r.votes[v] === p.id).map((v) => (byId(s, v) || {}).name);
+    row.appendChild(t1); row.appendChild(tb);
+    row.appendChild(el('div', 't2', who.length ? 'ভোট দিয়েছে: ' + who.join(', ') : 'কেউ ভোট দেয়নি'));
+    tally.appendChild(row);
+  });
+}
+
+/* ---------- টাইমার ---------- */
+setInterval(() => {
+  if (!S || !S.phaseEnds) { $('#timer').classList.add('hidden'); $('#barFill').style.width = '0'; return; }
+  $('#timer').classList.remove('hidden');
+  const total = S.phase === 'reveal' ? null : (S.dur[S.phase] || null);
+  const left = Math.max(0, S.phaseEnds - (Date.now() + offset));
+  const sLeft = Math.ceil(left / 1000);
+  const t = $('#timer');
+  t.textContent = bn(sLeft);
+  t.classList.toggle('low', sLeft <= 10 && S.phase !== 'reveal');
+  const tot = total || Math.max(left, 1);
+  $('#barFill').style.width = (S.phase === 'reveal' ? (1 - left / Math.max(tot, 1)) * 100 : (left / tot) * 100) + '%';
+}, 250);
+
+/* ---------- বাটন ---------- */
+let busy = false;
+function setBtns(b) { busy = b; ['btnQuick', 'btnCreate', 'btnInvite'].forEach((id) => { $('#' + id).disabled = b; }); }
+function btnBusy(b) { setBtns(b); }
+
+document.querySelectorAll('.mode').forEach((m) => {
+  m.onclick = () => {
+    selMode = m.dataset.m;
+    document.querySelectorAll('.mode').forEach((x) => x.classList.toggle('on', x === m));
+  };
+});
+
+async function prepare(mode) {
+  unlockAudio();
+  if (mode !== 'text') await requestMic();
+}
+
+$('#btnQuick').onclick = async () => {
+  if (busy) return; setBtns(true);
+  await prepare(selMode);
+  wsSend({ t: 'quick', mode: selMode });
+  setTimeout(() => { if (!S) setBtns(false); }, 1500);
+};
+$('#btnCreate').onclick = async () => {
+  if (busy) return; setBtns(true);
+  await prepare(selMode);
+  wsSend({ t: 'create', mode: selMode });
+  setTimeout(() => { if (!S) setBtns(false); }, 1500);
+};
+
+let inviteCode = null, inviteMode = 'both';
+$('#btnInvite').onclick = async () => {
+  if (busy || !inviteCode) return; setBtns(true);
+  await prepare(inviteMode);
+  wsSend({ t: 'join', code: inviteCode });
+  setTimeout(() => { if (!S) setBtns(false); }, 1500);
+};
+function leave() { wsSend({ t: 'leave' }); resetToLobby(); }
+$('#btnCancel').onclick = leave;
+$('#btnHome').onclick = leave;
+$('#btnLeave').onclick = () => {
+  if (S && S.phase !== 'result' && !confirm('রুম ছেড়ে গেলে আর ফেরা যাবে না। বের হবেন?')) return;
+  leave();
+};
+$('#btnAgain').onclick = async () => {
+  const mode = S ? S.mode : selMode;
+  leave();
+  selMode = mode;
+  setBtns(true);
+  await prepare(mode);
+  wsSend({ t: 'quick', mode });
+};
+$('#btnShare').onclick = async () => {
+  if (!S) return;
+  const url = location.origin + '/?r=' + S.code;
+  const text = '🕵️ ইম্পোস্টার কে? — আমার রুমে জয়েন করো (কোড ' + S.code + ')';
+  try {
+    if (navigator.share) await navigator.share({ title: 'ইম্পোস্টার কে?', text, url });
+    else { await navigator.clipboard.writeText(text + '\n' + url); toast('লিংক কপি হয়েছে ✅'); }
+  } catch (e) {
+    try { await navigator.clipboard.writeText(url); toast('লিংক কপি হয়েছে ✅'); } catch (x) { toast(url, 6000); }
+  }
+};
+$('#btnEye').onclick = () => $('#wordCard').classList.toggle('blur');
+$('#btnSkip').onclick = () => wsSend({ t: 'skip' });
+$('#textForm').onsubmit = (e) => {
+  e.preventDefault();
+  const v = $('#textIn').value.trim();
+  if (!v) return;
+  wsSend({ t: 'text', text: v });
+  $('#textIn').value = '';
+};
+$('#chatForm').onsubmit = (e) => {
+  e.preventDefault();
+  const v = $('#chatIn').value.trim();
+  if (!v) return;
+  wsSend({ t: 'chat', text: v });
+  $('#chatIn').value = '';
+};
+
+/* ---------- ইনভাইট লিংক (?r=CODE) ---------- */
+(function invite() {
+  const code = (new URLSearchParams(location.search).get('r') || '').toUpperCase();
+  if (!/^[A-Z0-9]{4}$/.test(code)) return;
+  inviteCode = code;
+  $('#inviteCard').hidden = false;
+  fetch('/api/room?code=' + code).then((r) => r.json()).then((j) => {
+    if (!j.ok) { $('#inviteInfo').textContent = 'এই রুমটি আর নেই বা শুরু হয়ে গেছে।'; $('#btnInvite').disabled = true; return; }
+    inviteMode = j.mode;
+    $('#inviteInfo').textContent = 'মোড: ' + MODE_TXT[j.mode] + ' • ' + bn(j.players) + '/' + bn(j.size) + ' জন যুক্ত';
+    if (!j.open) { $('#btnInvite').disabled = true; $('#inviteInfo').textContent += ' • রুম ভর্তি'; }
+  }).catch(() => { $('#inviteInfo').textContent = 'রুমের তথ্য আনা যায়নি, তবু জয়েন করে দেখতে পারেন।'; });
+})();
+
+connect();
+})();
+</script>
+</body>
+</html>
