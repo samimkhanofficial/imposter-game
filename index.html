@@ -57,9 +57,14 @@ details li{margin:4px 0}
 @keyframes sp{to{transform:rotate(360deg)}}
 .center{text-align:center}
 .code{font-size:40px;font-weight:700;letter-spacing:8px;margin:4px 0;color:#fff}
-.slots{display:flex;gap:8px;justify-content:center;margin:12px 0}
-.slot{width:54px;height:54px;border-radius:50%;border:2px dashed var(--line);display:flex;align-items:center;justify-content:center;font-size:22px}
-.slot.f{border-style:solid;color:#0b1020;font-weight:700}
+.slots{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:12px 0}
+.slot{width:46px;height:46px;border-radius:50%;border:2px dashed var(--line);display:flex;align-items:center;justify-content:center;font-size:18px}
+.slot.f{border-style:solid;color:#0b1020;font-weight:700;font-size:14px}
+.cd{font-size:24px;font-weight:700;color:var(--ok);min-height:0;margin-top:6px}
+.cd:empty{display:none}
+.players.many{grid-template-columns:repeat(5,1fr);gap:6px}
+.players.many .nm{white-space:normal;font-size:11px;line-height:1.15}
+.players.many .pl{padding:6px 2px}
 /* game */
 .status{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
 .phase{font-weight:700;font-size:18px}
@@ -139,7 +144,7 @@ details li{margin:4px 0}
 
     <div class="card">
       <h1>ইম্পোস্টারকে ধরতে পারবেন?</h1>
-      <div class="muted">৪ জন, ৩ জনের কাছে একই শব্দ, ১ জনের কাছে আলাদা। শব্দ না বলেই বর্ণনা করুন — আর খুঁজে বের করুন কে আলাদা!</div>
+      <div class="muted">৩ থেকে ১০ জন। একজন বাদে সবার কাছে একই শব্দ, একজনের কাছে আলাদা। শব্দ না বলেই বর্ণনা করুন — আর খুঁজে বের করুন কে আলাদা!</div>
       <div class="modes" id="modes">
         <div class="mode on" data-m="both"><div class="ic">🎙️</div><div><div class="tt">ভয়েস + টেক্সট</div><div class="ds">কথা বলে বর্ণনা করবেন, চাইলে লিখতেও পারবেন</div></div></div>
         <div class="mode" data-m="text"><div class="ic">💬</div><div><div class="tt">শুধু টেক্সট</div><div class="ds">মাইক লাগবে না, লিখে বর্ণনা করবেন</div></div></div>
@@ -155,9 +160,9 @@ details li{margin:4px 0}
       <details>
         <summary>📖 কীভাবে খেলবেন?</summary>
         <ol>
-          <li>৪ জন মিললেই খেলা শুরু। সবাই একটা শব্দ পাবেন — তবে একজনের শব্দ বাকি তিনজনের থেকে আলাদা (সে নিজেও জানে না!)।</li>
+          <li>কমপক্ষে ৩ জন হলে "শুরু" ভোট দেওয়া যায়; বেশিরভাগ রাজি হলে ১০ সেকেন্ড পর খেলা শুরু (১০ জন হলে নিজে থেকেই)। সবাই একটা শব্দ পাবেন — তবে একজনের শব্দ বাকিদের থেকে আলাদা (সে নিজেও জানে না!)।</li>
           <li>একজন একজন করে ১ মিনিট সময় পাবেন। শব্দটা সরাসরি না বলে বর্ণনা করুন।</li>
-          <li>তারপর ১ মিনিট গ্রুপ চ্যাট — সন্দেহ জানান, প্রশ্ন করুন।</li>
+          <li>তারপর ৩ মিনিট গ্রুপ চ্যাট — সন্দেহ জানান, প্রশ্ন করুন। সবাই রাজি হলে আগেই ভোটে যাওয়া যায়।</li>
           <li>এরপর ভোট দিন: কে ইম্পোস্টার? সবচেয়ে বেশি ভোট পেলে সে ধরা পড়বে।</li>
           <li>ইম্পোস্টার ধরা না পড়লে ইম্পোস্টারের জয়!</li>
         </ol>
@@ -168,20 +173,18 @@ details li{margin:4px 0}
   <!-- অপেক্ষা -->
   <section id="wait" class="hidden">
     <div class="card center">
-      <div id="waitQuick">
-        <div class="spin"></div>
-        <h2>খেলোয়াড় খুঁজছি…</h2>
-        <div class="muted" id="waitCount">১/৪</div>
-        <div class="muted small" id="waitModeTxt"></div>
-      </div>
-      <div id="waitPrivate" class="hidden">
+      <div id="waitCode" class="hidden">
         <div class="muted">প্রাইভেট রুমের কোড</div>
         <div class="code" id="roomCode">----</div>
-        <div class="slots" id="slots"></div>
-        <div class="muted small" id="waitPrivTxt"></div>
-        <div style="height:10px"></div>
-        <button class="btn" id="btnShare">🔗 লিংক শেয়ার করুন</button>
       </div>
+      <div class="spin" id="waitSpin"></div>
+      <h2 id="waitTitle">খেলোয়াড় খুঁজছি…</h2>
+      <div class="slots" id="slots"></div>
+      <div class="muted small" id="waitTxt"></div>
+      <div class="cd" id="cd"></div>
+      <div style="height:10px"></div>
+      <button class="btn" id="btnStartVote">🗳️ এখনই শুরু করি</button>
+      <button class="btn sec hidden" id="btnShare" style="margin-top:10px">🔗 লিংক শেয়ার করুন</button>
       <div style="height:12px"></div>
       <button class="btn ghost" id="btnCancel">বাতিল করুন</button>
     </div>
@@ -228,7 +231,7 @@ details li{margin:4px 0}
       <div class="big" id="resTitle"></div>
       <div class="muted" id="resSub"></div>
       <div class="words2">
-        <div><div class="lb">তিনজনের শব্দ</div><div class="w" id="wCrew"></div></div>
+        <div><div class="lb">বাকিদের শব্দ</div><div class="w" id="wCrew"></div></div>
         <div><div class="lb">ইম্পোস্টারের শব্দ</div><div class="w" id="wImp"></div></div>
       </div>
       <div class="tally" id="tally"></div>
@@ -250,6 +253,8 @@ details li{margin:4px 0}
         <input id="chatIn" maxlength="200" placeholder="কাকে সন্দেহ করছেন? লিখুন…">
         <button class="btn" type="submit">পাঠান</button>
       </form>
+      <button class="btn sec hidden" id="btnReady" style="margin-top:4px"></button>
+      <div class="muted small center hidden" id="readyHint" style="margin-top:6px">সবাই রাজি হলে ৩ মিনিটের আগেই ভোটিং শুরু হবে।</div>
     </div>
 
     <button class="btn ghost" id="btnLeave" style="margin-top:6px">রুম ছেড়ে বের হন</button>
@@ -476,11 +481,6 @@ function onMsg(m) {
       else show('lobby');
       break;
     }
-    case 'queue':
-      $('#waitQuick').classList.remove('hidden'); $('#waitPrivate').classList.add('hidden');
-      $('#waitCount').textContent = bn(m.count) + '/' + bn(m.size) + ' জন জমা হয়েছে';
-      $('#waitModeTxt').textContent = 'মোড: ' + MODE_TXT[m.mode];
-      show('wait'); break;
     case 'state': onState(m); break;
     case 'rejoin': closePc(m.id); if (S) ensurePeers(S); break;
     case 'sig': onSig(m.from, m.data); break;
@@ -518,18 +518,36 @@ function onState(s) {
 /* ---------- অপেক্ষার স্ক্রিন (প্রাইভেট রুম) ---------- */
 function renderWait(s) {
   show('wait');
-  $('#waitQuick').classList.add('hidden');
-  $('#waitPrivate').classList.remove('hidden');
-  $('#roomCode').textContent = s.code;
+  const priv = s.isPrivate, n = s.activeCount, need = Math.floor(n / 2) + 1;
+  $('#waitCode').classList.toggle('hidden', !priv);
+  $('#btnShare').classList.toggle('hidden', !priv);
+  if (priv) { $('#roomCode').textContent = s.code; history.replaceState(null, '', '?r=' + s.code); }
   const slots = $('#slots'); slots.textContent = '';
-  for (let i = 0; i < s.size; i++) {
-    const p = s.players[i];
-    const d = el('div', 'slot' + (p ? ' f' : ''), p ? '✓' : '?');
-    if (p) d.style.background = p.color;
+  s.players.forEach((p) => {
+    const d = el('div', 'slot f', p.id === s.me ? 'আমি' : '✓');
+    d.style.background = p.color;
+    if (!p.connected) d.style.opacity = '.35';
     slots.appendChild(d);
+  });
+  for (let i = s.players.length; i < s.min; i++) slots.appendChild(el('div', 'slot', '?'));
+  $('#waitSpin').classList.toggle('hidden', !(n < s.min && !s.countdown));
+  const title = $('#waitTitle'), txt = $('#waitTxt'), btn = $('#btnStartVote');
+  const base = 'মোড: ' + MODE_TXT[s.mode] + ' • ' + bn(n) + ' জন যুক্ত (কমপক্ষে ' + bn(s.min) + ', সর্বোচ্চ ' + bn(s.max) + ')';
+  if (s.countdown) {
+    title.textContent = '🚀 খেলা শুরু হচ্ছে!';
+    txt.textContent = base + ' • এর মধ্যে নতুন কেউ ঢুকলে সেও খেলবে';
+    btn.classList.add('hidden');
+  } else if (n < s.min) {
+    title.textContent = 'আরও ' + bn(s.min - n) + ' জন দরকার…';
+    txt.textContent = base;
+    btn.classList.remove('hidden'); btn.disabled = true;
+    btn.textContent = '🗳️ শুরু করতে কমপক্ষে ' + bn(s.min) + ' জন লাগবে';
+  } else {
+    title.textContent = 'শুরুর জন্য প্রস্তুত!';
+    txt.textContent = base + ' • ' + bn(s.startVotes) + '/' + bn(need) + ' ভোট পেলেই শুরু';
+    btn.classList.remove('hidden'); btn.disabled = false;
+    btn.textContent = s.myStartVote ? '✅ আপনি রাজি (বাতিল করতে চাপুন)' : '🗳️ ভোট দিন: এখনই শুরু করি';
   }
-  $('#waitPrivTxt').textContent = 'মোড: ' + MODE_TXT[s.mode] + ' • ' + bn(s.players.length) + '/' + bn(s.size) + ' জন যুক্ত হয়েছে। ৪ জন হলেই খেলা শুরু!';
-  history.replaceState(null, '', '?r=' + s.code);
 }
 
 /* ---------- গেম স্ক্রিন ---------- */
@@ -542,7 +560,7 @@ function renderGame(s) {
   $('#phase').textContent = PHASE_TXT[s.phase] + (idx ? ' (' + idx + ')' : '');
 
   // খেলোয়াড়
-  const pl = $('#players'); pl.textContent = '';
+  const pl = $('#players'); pl.textContent = ''; pl.classList.toggle('many', s.players.length > 4);
   s.players.forEach((p) => {
     const d = el('div', 'pl' + (s.speaker === p.id ? ' speak' : '') + (!p.connected ? ' off' : ''));
     const dot = el('div', 'dot', s.speaker === p.id ? (s.mode === 'text' ? '✍️' : '🎙️') : '');
@@ -566,6 +584,12 @@ function renderGame(s) {
   $('#cExpl').classList.toggle('hidden', ph === 'reveal');
   $('#cChat').classList.toggle('hidden', !(ph === 'chat' || ph === 'vote' || ph === 'result'));
   $('#chatForm').classList.toggle('hidden', !(ph === 'chat' || ph === 'result'));
+  $('#btnReady').classList.toggle('hidden', ph !== 'chat');
+  $('#readyHint').classList.toggle('hidden', ph !== 'chat');
+  if (ph === 'chat') {
+    const c = ' (' + bn(s.readyCount) + '/' + bn(s.activeCount) + ')';
+    $('#btnReady').textContent = s.myReady ? '✅ আপনি রাজি' + c + ' — বাতিল করতে চাপুন' : '🗳️ আলোচনা শেষ, ভোটে যেতে চাই' + c;
+  }
 
   if (ph === 'reveal') {
     $('#revealOrder').textContent = 'বলার ক্রম: ' + s.order.map((id) => (byId(s, id) || {}).name).join(' → ');
@@ -677,6 +701,11 @@ function renderResult(s) {
 
 /* ---------- টাইমার ---------- */
 setInterval(() => {
+  if (S && S.phase === 'waiting') {
+    const l = Math.max(0, Math.ceil((S.phaseEnds - (Date.now() + offset)) / 1000));
+    $('#cd').textContent = S.countdown && S.phaseEnds ? bn(l) + ' সেকেন্ড…' : '';
+    return;
+  }
   if (!S || !S.phaseEnds) { $('#timer').classList.add('hidden'); $('#barFill').style.width = '0'; return; }
   $('#timer').classList.remove('hidden');
   const total = S.phase === 'reveal' ? null : (S.dur[S.phase] || null);
@@ -753,6 +782,8 @@ $('#btnShare').onclick = async () => {
   }
 };
 $('#btnEye').onclick = () => $('#wordCard').classList.toggle('blur');
+$('#btnStartVote').onclick = () => wsSend({ t: 'startvote' });
+$('#btnReady').onclick = () => wsSend({ t: 'ready' });
 $('#btnSkip').onclick = () => wsSend({ t: 'skip' });
 $('#textForm').onsubmit = (e) => {
   e.preventDefault();
@@ -778,7 +809,7 @@ $('#chatForm').onsubmit = (e) => {
   fetch('/api/room?code=' + code).then((r) => r.json()).then((j) => {
     if (!j.ok) { $('#inviteInfo').textContent = 'এই রুমটি আর নেই বা শুরু হয়ে গেছে।'; $('#btnInvite').disabled = true; return; }
     inviteMode = j.mode;
-    $('#inviteInfo').textContent = 'মোড: ' + MODE_TXT[j.mode] + ' • ' + bn(j.players) + '/' + bn(j.size) + ' জন যুক্ত';
+    $('#inviteInfo').textContent = 'মোড: ' + MODE_TXT[j.mode] + ' • ' + bn(j.players) + ' জন যুক্ত (সর্বোচ্চ ' + bn(j.max) + ')';
     if (!j.open) { $('#btnInvite').disabled = true; $('#inviteInfo').textContent += ' • রুম ভর্তি'; }
   }).catch(() => { $('#inviteInfo').textContent = 'রুমের তথ্য আনা যায়নি, তবু জয়েন করে দেখতে পারেন।'; });
 })();
